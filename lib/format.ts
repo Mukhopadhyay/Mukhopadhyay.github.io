@@ -5,6 +5,7 @@ const LINK_LABELS: Record<string, string> = {
   kaggle: "Kaggle",
   docs: "Docs",
   pypi: "PyPI",
+  huggingface: "Hugging Face",
   email: "Email",
 };
 

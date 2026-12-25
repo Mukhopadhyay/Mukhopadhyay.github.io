@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { Dialog } from "radix-ui";
 import {
   BookOpen,
+  Briefcase,
   Copy,
+  Database,
   FileText,
   FolderGit2,
   Home,
@@ -37,7 +39,7 @@ const LINK_ICON: Record<string, () => React.ReactNode> = {
   kaggle: () => <Table className="w-4 h-4" />,
 };
 
-function buildCommands(): Command[] {
+function buildCommands(showBlog: boolean): Command[] {
   const commands: Command[] = [
     {
       id: "home",
@@ -46,10 +48,22 @@ function buildCommands(): Command[] {
       run: (router) => router.push("/"),
     },
     {
+      id: "experience",
+      label: "Experience",
+      icon: () => <Briefcase className="w-4 h-4" />,
+      run: (router) => router.push("/experience"),
+    },
+    {
       id: "projects",
       label: "Projects",
       icon: () => <FolderGit2 className="w-4 h-4" />,
       run: (router) => router.push("/projects"),
+    },
+    {
+      id: "datasets",
+      label: "Datasets",
+      icon: () => <Database className="w-4 h-4" />,
+      run: (router) => router.push("/datasets"),
     },
     {
       id: "blogs",
@@ -97,17 +111,17 @@ function buildCommands(): Command[] {
     });
   });
 
-  return commands;
+  return showBlog ? commands : commands.filter((c) => c.id !== "blogs");
 }
 
-export default function CommandPalette() {
+export default function CommandPalette({ showBlog }: { showBlog: boolean }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const commands = useMemo(() => buildCommands(), []);
+  const commands = useMemo(() => buildCommands(showBlog), [showBlog]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

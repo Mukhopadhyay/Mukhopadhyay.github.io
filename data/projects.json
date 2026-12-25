@@ -30,8 +30,9 @@
     ]
   },
   {
-    "name": "Pyfake",
-    "description": "A Flexible and Extensible fake data generator based on Pydantic models.",
+    "name": "pyfake",
+    "featured": true,
+    "description": "Reads a Pydantic model and returns fake data that passes its validation.",
     "type": "library",
     "status": "active",
     "year": 2025,
@@ -43,9 +44,10 @@
       "GitHub Actions"
     ],
     "highlights": [
-      "Schema aware fake data generator with support for custom providers",
-      "Published on PyPI with CI-backed testing",
-      "Easily extensible with custom providers and generators"
+      "Respects field constraints",
+      "Seeded and reproducible output",
+      "Errors that name the failing field",
+      "On PyPI, with tests in CI"
     ],
     "links": [
       {
@@ -54,7 +56,7 @@
       },
       {
         "type": "docs",
-        "url": "https://mukhopadhyay.github.io/pyfake/"
+        "url": "https://mukhopadhyay.is-a.dev/pyfake/"
       },
       {
         "type": "pypi",
@@ -73,10 +75,36 @@
     ]
   },
   {
+    "name": "Agentic RAG",
+    "featured": false,
+    "description": "Answers questions over PDFs with LangGraph agents that grade what they retrieve, check their own answer and retry.",
+    "type": "app",
+    "year": 2026,
+    "date": "2026-05-18",
+    "tags": [
+      "Python",
+      "LangGraph",
+      "LangChain",
+      "Qdrant",
+      "Docker"
+    ],
+    "highlights": [
+      "Search runs on Qdrant",
+      "Includes an embedder fine-tuned on the same documents"
+    ],
+    "links": [
+      {
+        "type": "github",
+        "url": "https://github.com/Mukhopadhyay/AgenticRAG-VL"
+      }
+    ]
+  },
+  {
     "name": "Monolg",
     "description": "Centralized logging library for Python",
     "type": "library",
     "status": "maintained",
+    "featured": true,
     "year": 2022,
     "date": "2022-09-29",
     "tags": [
@@ -86,7 +114,7 @@
       "GitHub Actions"
     ],
     "highlights": [
-      "Plug-and-play structured logging library",
+      "Structured logging library",
       "Published on PyPI with CI-backed testing",
       "Documented on ReadTheDocs"
     ],
@@ -108,66 +136,6 @@
       {
         "label": "PyPI downloads / month",
         "value": ""
-      }
-    ]
-  },
-  {
-    "name": "YouTuber's saying things",
-    "description": "Dataset of 2,500+ YouTube subtitles with annotations",
-    "type": "dataset",
-    "status": "archived",
-    "year": 2021,
-    "tags": [
-      "NLP"
-    ],
-    "highlights": [
-      "Curated dataset for NLP and classification use cases",
-      "Published on Kaggle"
-    ],
-    "links": [
-      {
-        "type": "kaggle",
-        "url": "https://kaggle.com/datasets/praneshmukhopadhyay/youtubers-saying-things"
-      },
-      {
-        "type": "github",
-        "url": "https://github.com/Mukhopadhyay/youtubers-saying-things"
-      }
-    ],
-    "metrics": [
-      {
-        "label": "Kaggle downloads",
-        "value": ""
-      }
-    ]
-  },
-  {
-    "name": "YouTube Thumbnail Dataset",
-    "description": "Top performing video thumbnails from over 90 YouTube channels.",
-    "type": "dataset",
-    "status": "archived",
-    "year": 2022,
-    "tags": [
-      "Image"
-    ],
-    "highlights": [
-      "Published on Kaggle",
-      "The most versatile YouTube thumbnail dataset covering 10 categories of channels"
-    ],
-    "links": [
-      {
-        "type": "kaggle",
-        "url": "https://www.kaggle.com/datasets/praneshmukhopadhyay/youtube-thumbnail-dataset"
-      },
-      {
-        "type": "github",
-        "url": "https://github.com/Mukhopadhyay/YouTube-thumbnail-dataset"
-      }
-    ],
-    "metrics": [
-      {
-        "label": "Kaggle downloads",
-        "value": "1600+"
       }
     ]
   }

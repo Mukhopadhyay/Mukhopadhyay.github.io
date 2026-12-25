@@ -7,18 +7,23 @@ import basics from "../data/personal.json";
 import { PersonalInfo } from "@/types/types";
 import type { Book } from "@/lib/reading";
 import { linkLabel } from "@/lib/format";
+import { RESUME_URL } from "@/lib/site";
 import { PRESS_SCALE, enterAt, spring } from "@/lib/motion";
 import Magnetic from "./Magnetic";
 import NowReadingCard from "./reading/NowReadingCard";
-import Link from "next/link";
-
-export const RESUME_URL = "/Resume-Pranesh.M.pdf";
 
 /** The hit area is the padded link; the underline sits under the words. */
 const textLink =
   "link-draw-host inline-flex min-h-10 items-center transition-colors hover:text-foreground";
 
-export default function ResumeCard({ nowReading }: { nowReading?: Book }) {
+export default function ResumeCard({
+  tenure,
+  nowReading,
+}: {
+  /** Worked out at build time and passed in, so server and client agree. */
+  tenure: string;
+  nowReading?: Book;
+}) {
   const personal: PersonalInfo = basics;
   const [copied, setCopied] = useState(false);
   const city = personal.location.split(",")[0];
@@ -56,7 +61,7 @@ export default function ResumeCard({ nowReading }: { nowReading?: Book }) {
         <span className="block whitespace-nowrap text-muted-foreground sm:inline">
           <span aria-hidden className="mx-2 hidden sm:inline">·</span>
           <span className="sr-only">, </span>
-          {personal.tenure}
+          {tenure}
           <span aria-hidden className="mx-2">·</span>
           <span className="sr-only">, </span>
           {city}

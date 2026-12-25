@@ -31,13 +31,6 @@ export function sortBy(list: Project[], sort: ProjectSort): Project[] {
   });
 }
 
-/** Home page order: active first, then newest. */
-export function sortProjects(list: Project[]): Project[] {
-  return sortBy(list, "newest").sort(
-    (a, b) => Number(b.status === "active") - Number(a.status === "active"),
-  );
-}
-
 /* ─── Filters ─────────────────────────────────────────────────── */
 
 export const TYPE_LABEL: Record<ProjectType, string> = {

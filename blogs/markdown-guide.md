@@ -1,6 +1,7 @@
 ---
 title: "Markdown & Writing Guide"
 date: 2026-04-13
+draft: true
 description: "A reference post showcasing this site's Markdown features: headings, lists, tables, LaTeX, admonitions, code, diagrams, footnotes, and more."
 tags:
 	- markdown

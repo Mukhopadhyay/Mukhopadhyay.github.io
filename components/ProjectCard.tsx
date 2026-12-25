@@ -6,6 +6,8 @@ import { Project } from "@/types/types";
 import { linkLabel } from "@/lib/format";
 import { STATUS_LABEL, TYPE_LABEL } from "@/lib/projects";
 import { nudge, spring } from "@/lib/motion";
+import { parseHuggingFaceUrl } from "@/lib/huggingface";
+import HuggingFaceCard from "./HuggingFaceCard";
 
 /** Row shifts right on hover; the title arrow follows a little further. */
 export const rowVariants = {
@@ -94,6 +96,11 @@ const ProjectCard = forwardRef<HTMLElement, Props>(function ProjectCard(
           ))}
         </ul>
       )}
+
+      {project.links?.map((link) => {
+        const repo = parseHuggingFaceUrl(link.url);
+        return repo && <HuggingFaceCard key={link.url} url={link.url} repo={repo} />;
+      })}
 
       {metrics.length > 0 && (
         <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-meta">

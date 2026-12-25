@@ -1,0 +1,88 @@
+[
+  {
+    "name": "YouTubers saying things",
+    "description": "Dataset of 2,500+ YouTube subtitles with annotations",
+    "type": "dataset",
+    "status": "archived",
+    "year": 2021,
+    "tags": [
+      "NLP"
+    ],
+    "highlights": [
+      "Curated dataset for NLP and classification use cases",
+      "Published on Kaggle"
+    ],
+    "links": [
+      {
+        "type": "kaggle",
+        "url": "https://kaggle.com/datasets/praneshmukhopadhyay/youtubers-saying-things"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/Mukhopadhyay/youtubers-saying-things"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Kaggle downloads",
+        "value": ""
+      }
+    ]
+  },
+  {
+    "name": "Training Data for Text Embedding Models",
+    "description": "Training Data for Text Embedding ModelsTraining Data for Text Embedding ModelsTraining Data for Text Embedding Models",
+    "type": "dataset",
+    "status": "archived",
+    "year": 2022,
+    "tags": [
+      "Image"
+    ],
+    "highlights": [
+      "Published on HuggingFace",
+      "The most versatile YouTube thumbnail dataset covering 10 categories of channels"
+    ],
+    "links": [
+      {
+        "type": "huggingface",
+        "url": "https://huggingface.co/datasets/sentence-transformers/embedding-training-data"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "HuggingFace downloads",
+        "value": "1600+"
+      }
+    ]
+  },
+  {
+    "name": "YouTube Thumbnail Dataset",
+    "description": "Top performing video thumbnails from over 90 YouTube channels.",
+    "type": "dataset",
+    "status": "archived",
+    "year": 2022,
+    "tags": [
+      "Image"
+    ],
+    "highlights": [
+      "Published on Kaggle",
+      "YouTube thumbnails covering 10 categories of channels"
+    ],
+    "links": [
+      {
+        "type": "kaggle",
+        "url": "https://www.kaggle.com/datasets/praneshmukhopadhyay/youtube-thumbnail-dataset"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/Mukhopadhyay/YouTube-thumbnail-dataset"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Kaggle downloads",
+        "value": "1600+"
+      }
+    ]
+  }
+]

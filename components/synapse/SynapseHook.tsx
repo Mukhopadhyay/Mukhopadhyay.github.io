@@ -94,7 +94,7 @@ export default function SynapseHook() {
             <time dateTime={ADDED.iso}>{ADDED.label}</time>
           </p>
 
-          <h2 className="mt-3 text-lead font-semibold tracking-[-0.01em]">Synapse</h2>
+          <h3 className="mt-3 text-lead font-semibold tracking-[-0.01em]">Synapse</h3>
           <p className="mt-0.5 text-foreground text-pretty">{SYNAPSE_TAGLINE}.</p>
           <p className="mt-2 max-w-[56ch] text-muted-foreground text-pretty">
             {SYNAPSE_DESCRIPTION}

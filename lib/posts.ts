@@ -26,7 +26,11 @@ type Frontmatter = {
   title?: string;
   date?: string;
   description?: string;
+  /** "true" keeps the post out of every list. Its URL still works. */
+  draft?: string;
 };
+
+const isDraft = (fm: Frontmatter) => fm.draft?.toLowerCase() === "true";
 
 function parseFrontmatter(raw: string): {
   frontmatter: Frontmatter;
@@ -266,14 +270,23 @@ type PostMeta = {
 };
 export type { PostMeta };
 
-export function getAllPosts(): PostMeta[] {
+/** Every post file, drafts included, so each one gets a route. */
+export function getPostSlugs(): string[] {
   const POSTS_DIR = resolvePostsDir();
   if (!fs.existsSync(POSTS_DIR)) return [];
-  const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith(".md"));
-  const posts = files.map((file) => {
-    const raw = fs.readFileSync(path.join(POSTS_DIR, file), "utf-8");
+  return fs
+    .readdirSync(POSTS_DIR)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => f.replace(/\.md$/, ""));
+}
+
+/** Published posts, newest first. Drafts are left out. */
+export function getAllPosts(): PostMeta[] {
+  const POSTS_DIR = resolvePostsDir();
+  const posts = getPostSlugs().flatMap((slug) => {
+    const raw = fs.readFileSync(path.join(POSTS_DIR, `${slug}.md`), "utf-8");
     const { frontmatter } = parseFrontmatter(raw);
-    const slug = file.replace(/\.md$/, "");
+    if (isDraft(frontmatter)) return [];
     return {
       slug,
       title: frontmatter.title || slug,
@@ -328,6 +341,7 @@ export async function getPostBySlug(slug?: string) {
     title: frontmatter.title || slugStr,
     date: frontmatter.date,
     description: frontmatter.description,
+    draft: isDraft(frontmatter),
     minutes: readingMinutes(markdown),
     toc,
     content: html,
