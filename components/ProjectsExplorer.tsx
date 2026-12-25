@@ -22,18 +22,25 @@ import {
 } from "@/lib/projects";
 import { PRESS_SCALE, enterAt, spring } from "@/lib/motion";
 
+type Noun = "project" | "dataset";
+type Props = { projects: Project[]; noun?: Noun };
+
 /** Reads filter state from the URL. Needs a Suspense boundary (static export). */
-export default function ProjectsExplorer({ projects }: { projects: Project[] }) {
+export default function ProjectsExplorer(props: Props) {
   const searchParams = useSearchParams();
-  return <ProjectsView projects={projects} query={searchParams.toString()} />;
+  return <ProjectsView {...props} query={searchParams.toString()} />;
 }
 
 /**
- * Filters, sort and search for /projects. State lives in the URL query,
+ * Filters, sort and search for /projects and /datasets. State lives in the URL query,
  * so every filtered view is a shareable link. With an empty `query` this
  * is also the prerendered fallback, so the page doesn't jump on hydrate.
  */
-export function ProjectsView({ projects, query }: { projects: Project[]; query: string }) {
+export function ProjectsView({
+  projects,
+  query,
+  noun = "project",
+}: Props & { query: string }) {
   const pathname = usePathname();
   const state = useMemo(() => parseFilters(new URLSearchParams(query)), [query]);
 
@@ -67,18 +74,18 @@ export function ProjectsView({ projects, query }: { projects: Project[]; query: 
   return (
     <>
       <section
-        aria-label="Filter and sort projects"
+        aria-label={`Filter and sort ${noun}s`}
         className="enter flex flex-col gap-4"
         style={enterAt(1)}
       >
         <div className="flex items-center justify-between gap-4">
-          <SearchField value={state.q} onChange={(q) => update({ q })} />
+          <SearchField noun={noun} value={state.q} onChange={(q) => update({ q })} />
           <SortControl value={state.sort} onChange={(sort) => update({ sort })} />
         </div>
 
         <div className="flex flex-col gap-3">
           {GROUPS.map(({ key, label }) =>
-            options[key].length === 0 ? null : (
+            options[key].length === 0 || (key === "type" && options[key].length === 1) ? null : (
               <div
                 key={key}
                 role="group"
@@ -109,7 +116,7 @@ export function ProjectsView({ projects, query }: { projects: Project[]; query: 
 
         <div className="flex min-h-8 items-center justify-between gap-4 border-b border-border pb-3 font-mono text-meta text-subtle-foreground">
           <p role="status" aria-live="polite">
-            {list.length} of {projects.length} {projects.length === 1 ? "project" : "projects"}
+            {list.length} of {projects.length} {projects.length === 1 ? noun : `${noun}s`}
           </p>
           <AnimatePresence initial={false}>
             {filtered && (
@@ -219,7 +226,15 @@ function SortControl({
 }
 
 /** Collapsed to an icon until used; "/" focuses it from anywhere on the page. */
-function SearchField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function SearchField({
+  noun,
+  value,
+  onChange,
+}: {
+  noun: Noun;
+  value: string;
+  onChange: (v: string) => void;
+}) {
   const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const open = focused || value !== "";
@@ -243,7 +258,7 @@ function SearchField({ value, onChange }: { value: string; onChange: (v: string)
     <div className="relative flex h-8 min-w-0 flex-1 items-center">
       <motion.button
         type="button"
-        aria-label="Search projects"
+        aria-label={`Search ${noun}s`}
         title="Search  /"
         tabIndex={open ? -1 : 0}
         onClick={() => {
@@ -267,7 +282,7 @@ function SearchField({ value, onChange }: { value: string; onChange: (v: string)
         className={`relative min-w-0 max-w-56 flex-1 ${open ? "" : "pointer-events-none"}`}
       >
         <label htmlFor="project-search" className="sr-only">
-          Search projects by name, description or stack
+          Search {noun}s by name, description or stack
         </label>
         <input
           ref={inputRef}

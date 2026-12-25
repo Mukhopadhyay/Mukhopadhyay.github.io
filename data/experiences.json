@@ -1,30 +1,48 @@
 [
   {
-    "company": "Boxwish Media LLP / Spiritzone",
-    "role": "Consultant - Data Engineering",
-    "start_date": "2021-12",
+    "company": "Infosys",
+    "role": "ML Engineer",
+    "start_date": "2026-08",
     "end_date": "Present",
-    "location": "Mumbai, India",
-    "impact": "Built the real-time order dispatch system (30+ orders/min per instance) and an ETA prediction service; an LLM agent pipeline cut SKU onboarding work by 16–20 hrs/week.",
+    "location": "Bengaluru, India",
+    "impact": "Building an enterprise agent harness from scratch: cloud sandboxes, policy management, skill and artifact planes, and a fail-safe LLM orchestration layer.",
     "projects": [
       {
-        "name": "Real-time Order Assignment & Dispatch System",
+        "name": "Enterprise agent harness",
+        "highlights": [
+          "Building scalable cloud sandbox environments for agents to run in",
+          "Building policy management, the skill plane and the artifact plane",
+          "Connecting them through a fail-safe LLM orchestration layer"
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Boxwish Media LLP / Spiritzone",
+    "role": "Consultant, Data Engineering",
+    "start_date": "2021-12",
+    "end_date": "2026-08",
+    "location": "Mumbai, India",
+    "impact": "LLM agents that save 16–20 hours of SKU onboarding a week, delivery ETAs made 75% more accurate, and real-time dispatch handling 30+ orders a minute per instance.",
+    "projects": [
+      {
+        "name": "SKU onboarding agents",
         "tech_stack": [
-          "Python",
+          "LangChain",
           "FastAPI",
-          "Celery",
           "Redis",
-          "Docker",
-          "PostgreSQL"
+          "PostgreSQL",
+          "Python",
+          "Docker"
         ],
         "highlights": [
-          "Designed asynchronous real-time order assignment system for dynamic batching and delivery partner allocation",
-          "Handled 30+ orders per minute per instance with real-time agent discovery",
-          "Built Celery + Redis workflows with centralized logging and production-grade reliability"
+          "Saves 16–20 hours of manual work a week",
+          "Built the LLM agent pipeline that onboards and validates SKUs",
+          "Added observability across the validation stages"
         ]
       },
       {
-        "name": "Order ETA Prediction Service",
+        "name": "Delivery ETA prediction",
         "tech_stack": [
           "FastAPI",
           "TensorFlow",
@@ -35,39 +53,40 @@
           "Redis"
         ],
         "highlights": [
-          "Built stateless ML service for real-time delivery ETA prediction",
-          "Designed feature pipelines using historical and real-time signals",
-          "Improved ETA accuracy by 75% using geofence-based caching"
+          "75% more accurate ETAs",
+          "Made inference faster with geofence-based Redis caching",
+          "Built it as a stateless ML service for real-time prediction",
+          "Designed feature pipelines from historical and real-time signals"
         ]
       },
       {
-        "name": "Agent-based SKU Onboarding & Validation Pipeline",
+        "name": "Real-time order dispatch",
         "tech_stack": [
-          "LangChain",
-          "FastAPI",
-          "Redis",
-          "PostgreSQL",
           "Python",
-          "Docker"
+          "FastAPI",
+          "Celery",
+          "Redis",
+          "Docker",
+          "PostgreSQL"
         ],
         "highlights": [
-          "Built LLM-based agent pipeline for SKU onboarding and validation",
-          "Added observability across validation stages",
-          "Reduced manual effort by 16–20 hours/week"
+          "30+ orders a minute per instance",
+          "Designed the asynchronous assignment system: dynamic batching, and real-time discovery and allocation of delivery partners",
+          "Built the Celery and Redis workflows behind it, with centralized logging"
         ]
       },
       {
-        "name": "Platform Reliability & Engineering Practices",
+        "name": "Platform reliability",
         "highlights": [
+          "80–90%+ test coverage on critical services, using Pytest",
           "Introduced centralized logging and structured error reporting",
-          "Achieved 80–90%+ test coverage using Pytest",
-          "Performed load testing using Locust"
+          "Load-tested with Locust"
         ]
       }
     ]
   },
   {
-    "company": "Quosphere Infosolutions Pvt. Ltd.",
+    "company": "Quosphere Infosolutions",
     "role": "Junior Data Scientist",
     "start_date": "2020-07",
     "end_date": "2021-12",
@@ -75,7 +94,7 @@
     "impact": "Shipped recommendation and market-basket services with automated daily retraining and 90%+ test coverage.",
     "projects": [
       {
-        "name": "Spiritzone Product Recommendation System",
+        "name": "Spiritzone product recommendations",
         "tech_stack": [
           "Python",
           "Flask",
@@ -83,13 +102,11 @@
           "Content-Based Models"
         ],
         "highlights": [
-          "Built hybrid recommendation system using user behavior",
-          "Implemented incremental training pipelines",
-          "Exposed recommendations via stateless services"
+          "Hybrid recommendations from user behavior, with incremental training pipelines, served through stateless services"
         ]
       },
       {
-        "name": "Market Basket Analysis Service",
+        "name": "Market basket analysis",
         "tech_stack": [
           "Python",
           "FastAPI",
@@ -98,22 +115,18 @@
           "Docker"
         ],
         "highlights": [
-          "Developed frequent item association service",
-          "Automated daily retraining and deployment",
-          "Achieved 90%+ test coverage"
+          "Frequent item association service, retrained and deployed daily by automation, with 90%+ test coverage"
         ]
       },
       {
-        "name": "Clickstream Data Analytics Pipeline",
+        "name": "Clickstream analytics pipeline",
         "tech_stack": [
           "Azure Data Explorer",
           "Python",
           "Grafana"
         ],
         "highlights": [
-          "Built scalable ingestion pipeline for event data",
-          "Implemented scheduling and monitoring",
-          "Handled variable data rates without data loss"
+          "Scalable ingestion for event data, with scheduling and monitoring, handling variable data rates without data loss"
         ]
       }
     ]

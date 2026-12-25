@@ -3,13 +3,10 @@ export type PersonalInfo = {
   name: string;
   /** GitHub-style username, e.g. "Mukhopadhyay". */
   username: string;
-  /** One-line role shown under the name, e.g. "Backend & applied ML engineer". */
+  /** One-line role shown under the name, e.g. "ML Engineer at Infosys". */
   role: string;
-  /** Years of experience shown in the role line, e.g. "5.5 yrs". Update yearly. */
-  tenure: string;
   location: string;
   email: string;
-  phone: string;
   links: Link[];
   summary: string;
 };
@@ -24,6 +21,8 @@ export interface Project {
   /** Kind of thing, used by the type filter on /projects. */
   type?: ProjectType;
   status?: ProjectStatus;
+  /** Shown in Projects on the home page, in file order. */
+  featured?: boolean;
   /** Year shown in the row and used for sorting when `date` is missing. */
   year?: number;
   /** Stack tags. The stack filter on /projects is built from these. */
@@ -49,10 +48,12 @@ export type Metric = {
 export interface Experience {
   company: string;
   role: string;
+  /** "YYYY-MM". */
   start_date: string;
+  /** "YYYY-MM", or "Present" for the current job. */
   end_date: string;
   location: string;
-  /** One impact line shown on the home page. Empty string = placeholder, not rendered. */
+  /** One impact line, shown on the home page, /experience and /resume. */
   impact?: string;
   projects: Project[];
 }
@@ -78,6 +79,13 @@ export type Education = {
   degree: string;
   year: string;
   location: string;
+};
+
+// Certifications
+export type Certification = {
+  name: string;
+  provider: string;
+  id: string;
 };
 
 // Skills

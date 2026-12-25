@@ -1,0 +1,39 @@
+/* Print rules for the PDF. Only /resume loads this file. */
+@page {
+  size: A4;
+  margin: 12mm 15mm;
+}
+
+@media print {
+  /* Always print light, whatever theme the browser is in. */
+  :root,
+  .dark {
+    --background: #fff;
+    --foreground: oklch(0.215 0.003 100);
+    --muted-foreground: oklch(0.38 0.004 100);
+    --subtle-foreground: oklch(0.46 0.004 100);
+    --border: oklch(0.86 0.003 100);
+    color-scheme: light;
+  }
+  /* Every size on the page is in rem, so this sets the print scale. */
+  html {
+    font-size: 14px;
+  }
+  body {
+    line-height: 1.4;
+  }
+  .site-chrome {
+    display: none !important;
+  }
+  #content {
+    max-width: none;
+    padding: 0;
+  }
+  .resume-entry {
+    break-inside: avoid;
+  }
+  .resume h2,
+  .resume h3 {
+    break-after: avoid;
+  }
+}

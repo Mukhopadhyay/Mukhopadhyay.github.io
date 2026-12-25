@@ -1,5 +1,5 @@
 import { Experience } from "@/types/types";
-import { formatMonth } from "@/lib/format";
+import DateRange from "./DateRange";
 
 export default function ExperienceList({ items }: { items: Experience[] }) {
   return (
@@ -9,13 +9,7 @@ export default function ExperienceList({ items }: { items: Experience[] }) {
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
             <h3 className="font-medium">{exp.company}</h3>
             <p className="font-mono text-meta text-subtle-foreground">
-              <time dateTime={exp.start_date}>{formatMonth(exp.start_date)}</time>
-              {" – "}
-              {exp.end_date === "Present" ? (
-                "Present"
-              ) : (
-                <time dateTime={exp.end_date}>{formatMonth(exp.end_date)}</time>
-              )}
+              <DateRange start={exp.start_date} end={exp.end_date} />
             </p>
           </div>
           <p className="text-sm text-muted-foreground">{exp.role}</p>

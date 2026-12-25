@@ -36,6 +36,9 @@
     "LangGraph",
     "PydanticAI",
     "RAG Systems",
-    "Agent Workflows"
+    "Agent Workflows",
+    "MCP",
+    "vLLM",
+    "LoRA fine-tuning"
   ]
 }

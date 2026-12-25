@@ -5,6 +5,9 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import CommandPalette from "../components/CommandPalette";
 import MotionProvider from "../components/MotionProvider";
+import personal from "../data/personal.json";
+import { getAllPosts } from "@/lib/posts";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,13 +19,24 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = `${personal.name} — ${personal.role}`;
+
+// Open Graph and Twitter titles and descriptions are left out on purpose:
+// Next fills them in from each page's own title and description.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Pranesh Mukhopadhyay — Backend & applied ML engineer",
-    template: "%s · Pranesh Mukhopadhyay",
+    default: siteTitle,
+    template: `%s · ${personal.name}`,
   },
-  description:
-    "Backend and applied ML engineer in Mumbai. Production Python services, real-time systems and ML-powered APIs.",
+  description: personal.summary,
+  openGraph: {
+    type: "website",
+    siteName: personal.name,
+    locale: "en_US",
+    url: "./",
+  },
+  twitter: { card: "summary" },
 };
 
 // Sets the theme class before first paint so there is no light/dark flash.
@@ -33,6 +47,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const showBlog = getAllPosts().length > 0;
+
   return (
     <html
       lang="en"
@@ -50,7 +66,7 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <Nav />
+          <Nav showBlog={showBlog} />
           <main
             id="content"
             className="mx-auto w-full max-w-[46rem] px-5 pb-24 pt-10 sm:pt-16"
@@ -58,7 +74,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <CommandPalette />
+          <CommandPalette showBlog={showBlog} />
         </MotionProvider>
       </body>
     </html>

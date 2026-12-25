@@ -1,153 +1,52 @@
-"use client";
-import { useState } from "react";
 import { Experience } from "@/types/types";
-import { Badge } from "@/components/ui/badge";
-import { EyeClosed } from "lucide-react";
-import { cn } from "@/lib/utils";
+import DateRange from "./DateRange";
 
-interface Props {
-  exp: Experience;
-}
-
-const ExperienceCard = ({ exp }: Props) => {
-  const [expandedTech, setExpandedTech] = useState<Record<string, boolean>>({});
-  const [expandedHighlights, setExpandedHighlights] = useState<
-    Record<string, boolean>
-  >({});
-
-  const techKey = (projIdx: number) => `tech-${projIdx}`;
-  const highlightsKey = (projIdx: number) => `high-${projIdx}`;
-
-  const toggleTech = (key: string) =>
-    setExpandedTech((s) => ({ ...s, [key]: !s[key] }));
-  const toggleHighlights = (key: string) =>
-    setExpandedHighlights((s) => ({ ...s, [key]: !s[key] }));
+/**
+ * One job in full: dates and city in the left metadata column, then role,
+ * impact line and every project with its results and stack.
+ */
+export default function ExperienceCard({ exp }: { exp: Experience }) {
+  const city = exp.location.split(",")[0];
 
   return (
-    <article className="border-b-2 pb-6">
-      <h2 className="text-lg font-semibold">{exp.company}</h2>
-      <p className="text-foreground/80 font-medium">{exp.role}</p>
-      <div className="text-sm text-foreground/60">
-        {exp.start_date} · {exp.end_date}
-      </div>
+    <article className="grid gap-1 md:grid-cols-[8rem_minmax(0,1fr)] md:gap-8">
+      <p className="font-mono text-meta text-subtle-foreground md:pt-1">
+        <DateRange start={exp.start_date} end={exp.end_date} />
+        <span aria-hidden className="mx-2 md:hidden">·</span>
+        <span className="md:mt-1 md:block">{city}</span>
+      </p>
 
-      <div className="mt-2 text-sm text-foreground/60">
-        {exp.projects?.map((p, projIdx) => {
-          const tKey = techKey(projIdx);
-          const hKey = highlightsKey(projIdx);
-          const isTechExpanded = !!expandedTech[tKey];
-          const isHighlightsExpanded = !!expandedHighlights[hKey];
+      <div className="min-w-0">
+        <h2 className="text-lead font-semibold tracking-[-0.01em]">{exp.company}</h2>
+        <p className="text-sm text-muted-foreground">{exp.role}</p>
+        {exp.impact && <p className="mt-3 text-pretty">{exp.impact}</p>}
 
-          return (
-            <div
-              key={projIdx}
-              className={cn(
-                "py-3 ",
-                projIdx !== exp.projects!.length - 1 &&
-                  "border-b-2 border-dashed",
-              )}
-            >
-              <div className="font-medium text-base">{p.name}</div>
-
-              {p.tech_stack && (
-                <div className="flex gap-2 mt-1 items-center">
-                  {p.tech_stack.slice(0, 3).map((tech, i) => (
-                    <Badge
-                      key={i}
-                      variant="secondary"
-                      className="cursor-pointer px-2"
+        <ul className="mt-5 divide-y divide-border border-t border-border">
+          {exp.projects.map((project) => (
+            <li key={project.name} className="py-5 last:pb-0">
+              <h3 className="font-medium">{project.name}</h3>
+              {project.highlights && project.highlights.length > 0 && (
+                <ul className="mt-2 space-y-1 text-[0.9375rem]">
+                  {project.highlights.map((h) => (
+                    <li
+                      key={h}
+                      className="relative pl-4 text-pretty before:absolute before:left-0 before:text-subtle-foreground before:content-['–']"
                     >
-                      {tech}
-                    </Badge>
+                      {h}
+                    </li>
                   ))}
-
-                  <div
-                    aria-hidden={!isTechExpanded}
-                    className={`inline-flex flex-nowrap gap-2 items-center overflow-hidden transition-[max-width,max-height,opacity] duration-300 ease-in-out ${
-                      isTechExpanded
-                        ? "max-w-[640px] max-h-10 opacity-100"
-                        : "max-w-0 max-h-0 opacity-0"
-                    }`}
-                  >
-                    {p.tech_stack.slice(3).map((tech, j) => (
-                      <Badge
-                        key={`extra-${j}`}
-                        variant="secondary"
-                        className="cursor-pointer px-2"
-                      >
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-
-                  {p.tech_stack.length > 3 && (
-                    <Badge
-                      variant="outline"
-                      className="cursor-pointer px-2"
-                      onClick={() => toggleTech(tKey)}
-                      aria-expanded={isTechExpanded}
-                    >
-                      {isTechExpanded ? (
-                        <>
-                          <EyeClosed />
-                          <p>Hide</p>
-                        </>
-                      ) : (
-                        `+${p.tech_stack.length - 3} more`
-                      )}
-                    </Badge>
-                  )}
-                </div>
+                </ul>
               )}
-
-              {p.highlights && (
-                <div>
-                  <ul className="list-disc list-inside mt-2 text-sm text-foreground/80 ml-4">
-                    {p.highlights.slice(0, 1).map((h, i) => (
-                      <li key={i} className="text-foreground/60">
-                        {h}
-                      </li>
-                    ))}
-
-                    {p.highlights.slice(1).map((h, i) => (
-                      <li
-                        key={`extra-h-${i}`}
-                        className={`text-foreground/60 overflow-hidden transition-[max-height,opacity,transform] duration-300 ease-in-out ${
-                          isHighlightsExpanded
-                            ? "max-h-40 opacity-100 translate-y-0"
-                            : "max-h-0 opacity-0 -translate-y-1"
-                        }`}
-                      >
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {p.highlights.length > 1 && (
-                    <Badge
-                      variant="outline"
-                      className="cursor-pointer px-2 mt-1 ml-2"
-                      onClick={() => toggleHighlights(hKey)}
-                      aria-expanded={isHighlightsExpanded}
-                    >
-                      {isHighlightsExpanded ? (
-                        <>
-                          <EyeClosed />
-                          <p>Hide</p>
-                        </>
-                      ) : (
-                        `+${p.highlights.length - 1} more`
-                      )}
-                    </Badge>
-                  )}
-                </div>
+              {project.tech_stack && project.tech_stack.length > 0 && (
+                <p className="mt-3 font-mono text-meta text-subtle-foreground">
+                  <span className="sr-only">Stack: </span>
+                  {project.tech_stack.join(" · ")}
+                </p>
               )}
-            </div>
-          );
-        })}
+            </li>
+          ))}
+        </ul>
       </div>
     </article>
   );
-};
-
-export default ExperienceCard;
+}

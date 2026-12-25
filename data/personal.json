@@ -1,11 +1,9 @@
 {
   "name": "Pranesh Mukhopadhyay",
   "username": "Mukhopadhyay",
-  "role": "Backend & applied ML engineer",
-  "tenure": "6.2 yrs",
+  "role": "ML Engineer at Infosys",
   "location": "Bengaluru, India",
   "email": "pranesh.mukhopadhyay@outlook.com",
-  "phone": "+91-9674770912",
   "links": [
     {
       "type": "github",
@@ -20,5 +18,5 @@
       "url": "https://kaggle.com/praneshmukhopadhyay"
     }
   ],
-  "summary": "I design and ship production Python systems: FastAPI microservices, real-time decision systems and ML-powered APIs built for high-throughput environments."
+  "summary": "I build the backends machine learning runs on and, lately, the harness agents run in. FastAPI services, real-time systems and LLM agents, in production."
 }

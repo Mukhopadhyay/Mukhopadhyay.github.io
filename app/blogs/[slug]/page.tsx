@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPostBySlug, getAllPosts, TocItem } from "../../../lib/posts";
+import { getPostBySlug, getPostSlugs, TocItem } from "../../../lib/posts";
 import BlogContent from "../../../components/BlogContent";
 import { formatDate } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+  return getPostSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  return post ? { title: post.title, description: post.description } : {};
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.description,
+    ...(post.draft ? { robots: { index: false } } : {}),
+  };
 }
 
 function TocList({ items }: { items: TocItem[] }) {

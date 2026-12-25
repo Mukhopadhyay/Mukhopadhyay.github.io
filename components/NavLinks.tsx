@@ -5,18 +5,21 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { spring } from "@/lib/motion";
 
-export const NAV_LINKS = [
+const NAV_LINKS = [
+  { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
+  { href: "/datasets", label: "Datasets" },
   { href: "/blogs", label: "Blog" },
   { href: "/reading", label: "Reading" },
 ] as const;
 
-export default function NavLinks() {
+export default function NavLinks({ showBlog }: { showBlog: boolean }) {
   const pathname = usePathname();
+  const links = NAV_LINKS.filter((l) => showBlog || l.href !== "/blogs");
 
   return (
     <nav aria-label="Main" className="flex items-center sm:gap-1">
-      {NAV_LINKS.map((l) => {
+      {links.map((l) => {
         const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
         return (
           <Link
